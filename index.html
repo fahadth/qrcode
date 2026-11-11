@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create clean, high-resolution QR codes in seconds. Private, free, and ready to download." />
+  <title>QR Code Studio — Make it scannable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#16231f; --muted:#6d7d76; --line:#dce6e0; --paper:#f7faf8; --card:#fff; --mint:#c9f26d; --mint-dark:#88ad2d; --blue:#dcecff; --orange:#ffb878; --shadow:0 24px 80px rgba(24,53,42,.10); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; }
+    .topbar { height:72px; display:flex; align-items:center; justify-content:space-between; max-width:1240px; padding:0 28px; margin:auto; }
+    .brand { display:flex; gap:11px; align-items:center; font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:700; letter-spacing:-.03em; }
+    .brand-mark { width:29px; height:29px; display:grid; grid-template-columns:repeat(3,1fr); gap:3px; padding:4px; background:var(--ink); border-radius:8px; }
+    .brand-mark i { display:block; border-radius:2px; background:var(--mint); }.brand-mark i:nth-child(2),.brand-mark i:nth-child(5),.brand-mark i:nth-child(7){background:#fff}.brand-mark i:nth-child(3){background:var(--orange)}
+    .nav-note { color:var(--muted); font:500 12px 'DM Mono',monospace; letter-spacing:.04em; text-transform:uppercase; }
+    main { max-width:1240px; margin:0 auto; padding:46px 28px 70px; }
+    .hero { display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:40px; margin-bottom:34px; }
+    .eyebrow { color:var(--mint-dark); font:500 12px 'DM Mono',monospace; letter-spacing:.14em; text-transform:uppercase; margin-bottom:15px; }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(42px,5.5vw,78px); line-height:.97; letter-spacing:-.065em; margin:0; max-width:610px; }
+    .hero-copy { color:var(--muted); max-width:360px; justify-self:end; line-height:1.6; margin:0 0 6px; font-size:15px; }
+    .studio { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr); border:1px solid var(--line); background:var(--card); border-radius:26px; box-shadow:var(--shadow); overflow:hidden; }
+    .editor { padding:27px; border-right:1px solid var(--line); }.preview-panel { background:#eef5f0; padding:27px; display:flex; flex-direction:column; justify-content:space-between; min-height:530px; }
+    .section-label { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font:500 11px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.1em; margin-bottom:18px; }
+    .type-tabs { display:flex; gap:7px; margin-bottom:24px; flex-wrap:wrap; }.type-tabs button { appearance:none; border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:100px; font:500 12px 'DM Sans',sans-serif; padding:9px 13px; cursor:pointer; transition:.2s; }.type-tabs button.active { background:var(--ink); border-color:var(--ink); color:#fff; }
+    label { display:block; color:var(--ink); font-size:13px; font-weight:600; margin-bottom:9px; }.field { margin-bottom:18px; } textarea, input[type=text], input[type=url] { width:100%; border:1px solid var(--line); border-radius:12px; background:#fbfdfb; padding:14px 14px; font:14px 'DM Sans',sans-serif; color:var(--ink); outline:0; transition:.2s; } textarea { min-height:104px; resize:vertical; line-height:1.5; } textarea:focus, input:focus { border-color:#9bbba7; box-shadow:0 0 0 3px rgba(201,242,109,.28); }
+    .hint { color:var(--muted); font-size:11px; margin-top:7px; }.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .color-input { display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:12px; padding:7px 10px; background:#fbfdfb; }.color-input input[type=color] { width:28px; height:28px; border:0; padding:0; background:none; cursor:pointer; }.hex { font:12px 'DM Mono',monospace; color:var(--muted); }
+    .range-wrap { display:flex; align-items:center; gap:13px; }.range-wrap input { flex:1; accent-color:var(--ink); }.range-value { color:var(--muted); font:12px 'DM Mono',monospace; min-width:35px; text-align:right; }
+    .preview-top { display:flex; justify-content:space-between; align-items:center; }.live { color:#52765e; display:flex; align-items:center; gap:6px; font:500 11px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; }.live:before { content:''; width:7px; height:7px; border-radius:100%; background:#79c78b; box-shadow:0 0 0 4px rgba(121,199,139,.16); }
+    .qr-stage { flex:1; display:flex; align-items:center; justify-content:center; padding:25px 0; }.qr-card { width:min(100%,330px); aspect-ratio:1; border-radius:20px; background:#fff; display:flex; align-items:center; justify-content:center; padding:24px; box-shadow:0 14px 35px rgba(30,57,44,.09); }.qr-card img { width:100%; height:100%; image-rendering:auto; border-radius:2px; }.empty-qr { text-align:center; color:var(--muted); font-size:13px; line-height:1.5; max-width:180px; }.empty-icon { width:54px; height:54px; margin:0 auto 13px; border:1px dashed #acc6b5; border-radius:12px; display:grid; place-items:center; font-size:22px; }
+    .preview-bottom { display:flex; align-items:center; justify-content:space-between; gap:16px; }.preview-meta { color:var(--muted); font-size:12px; line-height:1.45; }.download { appearance:none; border:0; border-radius:12px; padding:13px 17px; background:var(--mint); color:var(--ink); font:700 13px 'DM Sans',sans-serif; cursor:pointer; transition:.2s; box-shadow:0 5px 0 #a8ce54; }.download:hover { transform:translateY(-1px); box-shadow:0 7px 0 #a8ce54; }.download:active { transform:translateY(2px); box-shadow:0 3px 0 #a8ce54; }.download:disabled { opacity:.45; cursor:not-allowed; transform:none; box-shadow:none; }
+    .privacy { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; margin-top:17px; }.privacy span { width:20px; height:20px; display:grid; place-items:center; background:var(--blue); border-radius:6px; font-size:11px; }
+    .footer { display:flex; justify-content:space-between; color:var(--muted); font:11px 'DM Mono',monospace; margin-top:22px; text-transform:uppercase; letter-spacing:.06em; }.footer a { color:inherit; }
+    @media (max-width: 780px) { .topbar { padding:0 20px; }.nav-note { display:none; } main { padding:30px 16px 45px; }.hero { grid-template-columns:1fr; gap:20px; }.hero-copy { justify-self:start; }.studio { grid-template-columns:1fr; }.editor { border-right:0; border-bottom:1px solid var(--line); }.preview-panel { min-height:470px; }.footer { flex-direction:column; gap:10px; } }
+    @media (max-width: 420px) { .editor,.preview-panel { padding:20px; }.form-row { grid-template-columns:1fr; gap:0; }.preview-bottom { align-items:flex-end; }.qr-card { padding:17px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> QR Studio</div><div class="nav-note">simple tools · no sign-up</div></header>
+  <main>
+    <section class="hero"><div><div class="eyebrow">Your link, in a square</div><h1>Make it<br><em>scannable.</em></h1></div><p class="hero-copy">Create a clean QR code for your next menu, event, product, or profile. Make a change and see it live.</p></section>
+    <section class="studio">
+      <div class="editor">
+        <div class="section-label"><span>01 / Content</span><span id="charCount">0 chars</span></div>
+        <div class="type-tabs" role="tablist"><button class="active" data-type="link">Link</button><button data-type="text">Text</button><button data-type="email">Email</button><button data-type="wifi">Wi-Fi</button></div>
+        <div class="field" id="linkField"><label for="content">What do you want to share?</label><input id="content" type="url" placeholder="https://yourwebsite.com" value="https://mizugo.xyz" /><div class="hint">Use a full URL so every phone recognizes it instantly.</div></div>
+        <div class="field" id="textField" hidden><label for="textContent">Your message</label><textarea id="textContent" placeholder="Write anything…"></textarea></div>
+        <div class="field" id="emailField" hidden><label for="emailAddress">Email address</label><input id="emailAddress" type="text" placeholder="hello@example.com" /><div class="hint">Optional subject and message can be added below.</div></div>
+        <div class="field" id="wifiField" hidden><label for="wifiName">Network name</label><input id="wifiName" type="text" placeholder="My Wi-Fi" /><div class="form-row" style="margin-top:12px"><div><label for="wifiPassword">Password</label><input id="wifiPassword" type="text" placeholder="••••••••" /></div><div><label for="wifiSecurity">Security</label><input id="wifiSecurity" type="text" value="WPA" /></div></div></div>
+        <div class="section-label" style="margin-top:28px"><span>02 / Style</span><span>live preview</span></div>
+        <div class="form-row"><div class="field"><label>Foreground</label><div class="color-input"><input id="darkColor" type="color" value="#16231f"><span class="hex" id="darkHex">#16231F</span></div></div><div class="field"><label>Background</label><div class="color-input"><input id="lightColor" type="color" value="#ffffff"><span class="hex" id="lightHex">#FFFFFF</span></div></div></div>
+        <div class="field"><label for="quietZone">Quiet zone</label><div class="range-wrap"><input id="quietZone" type="range" min="0" max="4" value="2"><span class="range-value" id="quietValue">2 px</span></div></div>
+        <div class="privacy"><span>✦</span> Your content stays in this browser.</div>
+      </div>
+      <div class="preview-panel"><div class="preview-top"><div class="section-label" style="margin:0"><span>03 / Preview</span></div><div class="live">live</div></div><div class="qr-stage"><div class="qr-card" id="qrCard"><div class="empty-qr"><div class="empty-icon">⌁</div>Enter something on the left to generate your QR code.</div></div></div><div class="preview-bottom"><div class="preview-meta" id="previewMeta">Ready when you are.<br>PNG · 1000 × 1000 px</div><button class="download" id="download" disabled>Download PNG ↗</button></div></div>
+    </section>
+    <footer class="footer"><span>QR Studio / made for sharing</span><span>qrcode.mizugo.xyz</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script>
+    const state={type:'link', data:'', dark:'#16231f', light:'#ffffff', margin:2, dataUrl:''};
+    const $=id=>document.getElementById(id); const tabs=[...document.querySelectorAll('.type-tabs button')];
+    function getData(){ if(state.type==='link') return $('content').value.trim(); if(state.type==='text') return $('textContent').value.trim(); if(state.type==='email') return $('emailAddress').value.trim()?`mailto:${$('emailAddress').value.trim()}`:''; if(state.type==='wifi'){const n=$('wifiName').value.trim(); const p=$('wifiPassword').value; const s=$('wifiSecurity').value.trim()||'WPA'; return n?`WIFI:T:${s};S:${n};P:${p};;`:'';} return ''; }
+    function update(){ const data=getData(); state.data=data; $('charCount').textContent=`${data.length} char${data.length===1?'':'s'}`; $('darkHex').textContent=state.dark.toUpperCase(); $('lightHex').textContent=state.light.toUpperCase(); $('quietValue').textContent=`${state.margin} px`; if(!data){ $('qrCard').innerHTML='<div class="empty-qr"><div class="empty-icon">⌁</div>Enter something on the left to generate your QR code.</div>'; $('download').disabled=true; $('previewMeta').innerHTML='Ready when you are.<br>PNG · 1000 × 1000 px'; return; } if(!window.QRCode){return;} QRCode.toDataURL(data,{width:1000,margin:state.margin,color:{dark:state.dark,light:state.light},errorCorrectionLevel:'M'},(err,url)=>{if(err)return; state.dataUrl=url; $('qrCard').innerHTML=`<img src="${url}" alt="Generated QR code">`; $('download').disabled=false; $('previewMeta').innerHTML=`${data.length} characters encoded.<br>PNG · 1000 × 1000 px`;}); }
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{state.type=tab.dataset.type; tabs.forEach(t=>t.classList.toggle('active',t===tab)); ['link','text','email','wifi'].forEach(type=>$(type+'Field').hidden=type!==state.type); update();}));
+    document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',()=>{if(el.id==='darkColor')state.dark=el.value;if(el.id==='lightColor')state.light=el.value;if(el.id==='quietZone')state.margin=+el.value;update();}));
+    $('download').addEventListener('click',()=>{if(!state.dataUrl)return; const a=document.createElement('a'); a.href=state.dataUrl; a.download='qr-studio-code.png'; a.click();});
+    update();
+  </script>
+</body>
+</html>
