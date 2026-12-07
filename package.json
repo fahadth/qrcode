@@ -1,0 +1,12 @@
+{
+  "name": "qr-studio",
+  "private": true,
+  "scripts": {
+    "test:live": "node tests/live.test.js"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright": "1.58",
+    "pngjs": "^7.0.0"
+  }
+}
