@@ -1,0 +1,17 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: qrcode-web
+    restart: unless-stopped
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+    networks: [proxy]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.http.routers.qrcode.rule=Host(`qrcode.mizugo.xyz`)
+      - traefik.http.routers.qrcode.tls.certresolver=letsencrypt
+      - traefik.http.services.qrcode.loadbalancer.server.port=80
+networks:
+  proxy:
+    external: true
